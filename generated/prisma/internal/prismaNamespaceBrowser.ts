@@ -53,7 +53,8 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Kategori: 'Kategori',
-  Produk: 'Produk'
+  Produk: 'Produk',
+  Transaksi: 'Transaksi'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -101,12 +102,31 @@ export const ProdukScalarFieldEnum = {
   name: 'name',
   id_kategori: 'id_kategori',
   harga: 'harga',
+  stok: 'stok',
+  image: 'image',
   description: 'description',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
 
 export type ProdukScalarFieldEnum = (typeof ProdukScalarFieldEnum)[keyof typeof ProdukScalarFieldEnum]
+
+
+export const TransaksiScalarFieldEnum = {
+  id: 'id',
+  tanggal: 'tanggal',
+  id_kasir: 'id_kasir',
+  id_produk: 'id_produk',
+  jumlah: 'jumlah',
+  harga: 'harga',
+  total: 'total',
+  metode_pembayaran: 'metode_pembayaran',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type TransaksiScalarFieldEnum = (typeof TransaksiScalarFieldEnum)[keyof typeof TransaksiScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -136,6 +156,7 @@ export type KategoriOrderByRelevanceFieldEnum = (typeof KategoriOrderByRelevance
 
 export const ProdukOrderByRelevanceFieldEnum = {
   name: 'name',
+  image: 'image',
   description: 'description'
 } as const
 

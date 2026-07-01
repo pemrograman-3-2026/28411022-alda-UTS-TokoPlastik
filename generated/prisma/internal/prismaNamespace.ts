@@ -386,7 +386,8 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   User: 'User',
   Kategori: 'Kategori',
-  Produk: 'Produk'
+  Produk: 'Produk',
+  Transaksi: 'Transaksi'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -402,7 +403,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "kategori" | "produk"
+    modelProps: "user" | "kategori" | "produk" | "transaksi"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -604,6 +605,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Transaksi: {
+      payload: Prisma.$TransaksiPayload<ExtArgs>
+      fields: Prisma.TransaksiFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TransaksiFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TransaksiFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload>
+        }
+        findFirst: {
+          args: Prisma.TransaksiFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TransaksiFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload>
+        }
+        findMany: {
+          args: Prisma.TransaksiFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload>[]
+        }
+        create: {
+          args: Prisma.TransaksiCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload>
+        }
+        createMany: {
+          args: Prisma.TransaksiCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.TransaksiDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload>
+        }
+        update: {
+          args: Prisma.TransaksiUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload>
+        }
+        deleteMany: {
+          args: Prisma.TransaksiDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TransaksiUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.TransaksiUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TransaksiPayload>
+        }
+        aggregate: {
+          args: Prisma.TransaksiAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTransaksi>
+        }
+        groupBy: {
+          args: Prisma.TransaksiGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransaksiGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TransaksiCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TransaksiCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -672,12 +739,31 @@ export const ProdukScalarFieldEnum = {
   name: 'name',
   id_kategori: 'id_kategori',
   harga: 'harga',
+  stok: 'stok',
+  image: 'image',
   description: 'description',
   created_at: 'created_at',
   updated_at: 'updated_at'
 } as const
 
 export type ProdukScalarFieldEnum = (typeof ProdukScalarFieldEnum)[keyof typeof ProdukScalarFieldEnum]
+
+
+export const TransaksiScalarFieldEnum = {
+  id: 'id',
+  tanggal: 'tanggal',
+  id_kasir: 'id_kasir',
+  id_produk: 'id_produk',
+  jumlah: 'jumlah',
+  harga: 'harga',
+  total: 'total',
+  metode_pembayaran: 'metode_pembayaran',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+} as const
+
+export type TransaksiScalarFieldEnum = (typeof TransaksiScalarFieldEnum)[keyof typeof TransaksiScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -707,6 +793,7 @@ export type KategoriOrderByRelevanceFieldEnum = (typeof KategoriOrderByRelevance
 
 export const ProdukOrderByRelevanceFieldEnum = {
   name: 'name',
+  image: 'image',
   description: 'description'
 } as const
 
@@ -744,6 +831,20 @@ export type EnumRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel
  * Reference to a field of type 'DateTime'
  */
 export type DateTimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DateTime'>
+    
+
+
+/**
+ * Reference to a field of type 'MetodePembayaran'
+ */
+export type EnumMetodePembayaranFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'MetodePembayaran'>
+    
+
+
+/**
+ * Reference to a field of type 'StatusTransaksi'
+ */
+export type EnumStatusTransaksiFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StatusTransaksi'>
     
 
 
@@ -866,6 +967,7 @@ export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
   kategori?: Prisma.KategoriOmit
   produk?: Prisma.ProdukOmit
+  transaksi?: Prisma.TransaksiOmit
 }
 
 /* Types for Logging */

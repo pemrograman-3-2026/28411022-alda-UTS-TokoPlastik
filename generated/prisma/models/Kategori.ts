@@ -216,6 +216,7 @@ export type KategoriWhereInput = {
   description?: Prisma.StringFilter<"Kategori"> | string
   created_at?: Prisma.DateTimeFilter<"Kategori"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Kategori"> | Date | string
+  Produk?: Prisma.ProdukListRelationFilter
 }
 
 export type KategoriOrderByWithRelationInput = {
@@ -224,6 +225,7 @@ export type KategoriOrderByWithRelationInput = {
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  Produk?: Prisma.ProdukOrderByRelationAggregateInput
   _relevance?: Prisma.KategoriOrderByRelevanceInput
 }
 
@@ -236,6 +238,7 @@ export type KategoriWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringFilter<"Kategori"> | string
   created_at?: Prisma.DateTimeFilter<"Kategori"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Kategori"> | Date | string
+  Produk?: Prisma.ProdukListRelationFilter
 }, "id">
 
 export type KategoriOrderByWithAggregationInput = {
@@ -267,6 +270,7 @@ export type KategoriCreateInput = {
   description: string
   created_at?: Date | string
   updated_at?: Date | string
+  Produk?: Prisma.ProdukCreateNestedManyWithoutKategoriInput
 }
 
 export type KategoriUncheckedCreateInput = {
@@ -275,6 +279,7 @@ export type KategoriUncheckedCreateInput = {
   description: string
   created_at?: Date | string
   updated_at?: Date | string
+  Produk?: Prisma.ProdukUncheckedCreateNestedManyWithoutKategoriInput
 }
 
 export type KategoriUpdateInput = {
@@ -282,6 +287,7 @@ export type KategoriUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Produk?: Prisma.ProdukUpdateManyWithoutKategoriNestedInput
 }
 
 export type KategoriUncheckedUpdateInput = {
@@ -290,6 +296,7 @@ export type KategoriUncheckedUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  Produk?: Prisma.ProdukUncheckedUpdateManyWithoutKategoriNestedInput
 }
 
 export type KategoriCreateManyInput = {
@@ -353,6 +360,100 @@ export type KategoriSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
 }
 
+export type KategoriScalarRelationFilter = {
+  is?: Prisma.KategoriWhereInput
+  isNot?: Prisma.KategoriWhereInput
+}
+
+export type KategoriCreateNestedOneWithoutProdukInput = {
+  create?: Prisma.XOR<Prisma.KategoriCreateWithoutProdukInput, Prisma.KategoriUncheckedCreateWithoutProdukInput>
+  connectOrCreate?: Prisma.KategoriCreateOrConnectWithoutProdukInput
+  connect?: Prisma.KategoriWhereUniqueInput
+}
+
+export type KategoriUpdateOneRequiredWithoutProdukNestedInput = {
+  create?: Prisma.XOR<Prisma.KategoriCreateWithoutProdukInput, Prisma.KategoriUncheckedCreateWithoutProdukInput>
+  connectOrCreate?: Prisma.KategoriCreateOrConnectWithoutProdukInput
+  upsert?: Prisma.KategoriUpsertWithoutProdukInput
+  connect?: Prisma.KategoriWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.KategoriUpdateToOneWithWhereWithoutProdukInput, Prisma.KategoriUpdateWithoutProdukInput>, Prisma.KategoriUncheckedUpdateWithoutProdukInput>
+}
+
+export type KategoriCreateWithoutProdukInput = {
+  name: string
+  description: string
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type KategoriUncheckedCreateWithoutProdukInput = {
+  id?: number
+  name: string
+  description: string
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type KategoriCreateOrConnectWithoutProdukInput = {
+  where: Prisma.KategoriWhereUniqueInput
+  create: Prisma.XOR<Prisma.KategoriCreateWithoutProdukInput, Prisma.KategoriUncheckedCreateWithoutProdukInput>
+}
+
+export type KategoriUpsertWithoutProdukInput = {
+  update: Prisma.XOR<Prisma.KategoriUpdateWithoutProdukInput, Prisma.KategoriUncheckedUpdateWithoutProdukInput>
+  create: Prisma.XOR<Prisma.KategoriCreateWithoutProdukInput, Prisma.KategoriUncheckedCreateWithoutProdukInput>
+  where?: Prisma.KategoriWhereInput
+}
+
+export type KategoriUpdateToOneWithWhereWithoutProdukInput = {
+  where?: Prisma.KategoriWhereInput
+  data: Prisma.XOR<Prisma.KategoriUpdateWithoutProdukInput, Prisma.KategoriUncheckedUpdateWithoutProdukInput>
+}
+
+export type KategoriUpdateWithoutProdukInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type KategoriUncheckedUpdateWithoutProdukInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type KategoriCountOutputType
+ */
+
+export type KategoriCountOutputType = {
+  Produk: number
+}
+
+export type KategoriCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Produk?: boolean | KategoriCountOutputTypeCountProdukArgs
+}
+
+/**
+ * KategoriCountOutputType without action
+ */
+export type KategoriCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the KategoriCountOutputType
+   */
+  select?: Prisma.KategoriCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * KategoriCountOutputType without action
+ */
+export type KategoriCountOutputTypeCountProdukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProdukWhereInput
+}
 
 
 export type KategoriSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -361,6 +462,8 @@ export type KategoriSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   description?: boolean
   created_at?: boolean
   updated_at?: boolean
+  Produk?: boolean | Prisma.Kategori$ProdukArgs<ExtArgs>
+  _count?: boolean | Prisma.KategoriCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["kategori"]>
 
 
@@ -374,10 +477,16 @@ export type KategoriSelectScalar = {
 }
 
 export type KategoriOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "description" | "created_at" | "updated_at", ExtArgs["result"]["kategori"]>
+export type KategoriInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  Produk?: boolean | Prisma.Kategori$ProdukArgs<ExtArgs>
+  _count?: boolean | Prisma.KategoriCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $KategoriPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Kategori"
-  objects: {}
+  objects: {
+    Produk: Prisma.$ProdukPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
@@ -724,6 +833,7 @@ readonly fields: KategoriFieldRefs;
  */
 export interface Prisma__KategoriClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  Produk<T extends Prisma.Kategori$ProdukArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Kategori$ProdukArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProdukPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -775,6 +885,10 @@ export type KategoriFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Inte
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
+  /**
    * Filter, which Kategori to fetch.
    */
   where: Prisma.KategoriWhereUniqueInput
@@ -793,6 +907,10 @@ export type KategoriFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensio
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
+  /**
    * Filter, which Kategori to fetch.
    */
   where: Prisma.KategoriWhereUniqueInput
@@ -810,6 +928,10 @@ export type KategoriFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Omit specific fields from the Kategori
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
   /**
    * Filter, which Kategori to fetch.
    */
@@ -859,6 +981,10 @@ export type KategoriFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extension
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
+  /**
    * Filter, which Kategori to fetch.
    */
   where?: Prisma.KategoriWhereInput
@@ -906,6 +1032,10 @@ export type KategoriFindManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Omit specific fields from the Kategori
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
   /**
    * Filter, which Kategoris to fetch.
    */
@@ -955,6 +1085,10 @@ export type KategoriCreateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
+  /**
    * The data needed to create a Kategori.
    */
   data: Prisma.XOR<Prisma.KategoriCreateInput, Prisma.KategoriUncheckedCreateInput>
@@ -983,6 +1117,10 @@ export type KategoriUpdateArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Kategori
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
   /**
    * The data needed to update a Kategori.
    */
@@ -1024,6 +1162,10 @@ export type KategoriUpsertArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
+  /**
    * The filter to search for the Kategori to update in case it exists.
    */
   where: Prisma.KategoriWhereUniqueInput
@@ -1050,6 +1192,10 @@ export type KategoriDeleteArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
+  /**
    * Filter which Kategori to delete.
    */
   where: Prisma.KategoriWhereUniqueInput
@@ -1070,6 +1216,30 @@ export type KategoriDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
+ * Kategori.Produk
+ */
+export type Kategori$ProdukArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Produk
+   */
+  select?: Prisma.ProdukSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Produk
+   */
+  omit?: Prisma.ProdukOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
+  where?: Prisma.ProdukWhereInput
+  orderBy?: Prisma.ProdukOrderByWithRelationInput | Prisma.ProdukOrderByWithRelationInput[]
+  cursor?: Prisma.ProdukWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProdukScalarFieldEnum | Prisma.ProdukScalarFieldEnum[]
+}
+
+/**
  * Kategori without action
  */
 export type KategoriDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1081,4 +1251,8 @@ export type KategoriDefaultArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Kategori
    */
   omit?: Prisma.KategoriOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.KategoriInclude<ExtArgs> | null
 }

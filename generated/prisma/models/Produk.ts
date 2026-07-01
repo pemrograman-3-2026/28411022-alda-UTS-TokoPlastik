@@ -30,12 +30,14 @@ export type ProdukAvgAggregateOutputType = {
   id: number | null
   id_kategori: number | null
   harga: number | null
+  stok: number | null
 }
 
 export type ProdukSumAggregateOutputType = {
   id: number | null
   id_kategori: number | null
   harga: number | null
+  stok: number | null
 }
 
 export type ProdukMinAggregateOutputType = {
@@ -43,6 +45,8 @@ export type ProdukMinAggregateOutputType = {
   name: string | null
   id_kategori: number | null
   harga: number | null
+  stok: number | null
+  image: string | null
   description: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -53,6 +57,8 @@ export type ProdukMaxAggregateOutputType = {
   name: string | null
   id_kategori: number | null
   harga: number | null
+  stok: number | null
+  image: string | null
   description: string | null
   created_at: Date | null
   updated_at: Date | null
@@ -63,6 +69,8 @@ export type ProdukCountAggregateOutputType = {
   name: number
   id_kategori: number
   harga: number
+  stok: number
+  image: number
   description: number
   created_at: number
   updated_at: number
@@ -74,12 +82,14 @@ export type ProdukAvgAggregateInputType = {
   id?: true
   id_kategori?: true
   harga?: true
+  stok?: true
 }
 
 export type ProdukSumAggregateInputType = {
   id?: true
   id_kategori?: true
   harga?: true
+  stok?: true
 }
 
 export type ProdukMinAggregateInputType = {
@@ -87,6 +97,8 @@ export type ProdukMinAggregateInputType = {
   name?: true
   id_kategori?: true
   harga?: true
+  stok?: true
+  image?: true
   description?: true
   created_at?: true
   updated_at?: true
@@ -97,6 +109,8 @@ export type ProdukMaxAggregateInputType = {
   name?: true
   id_kategori?: true
   harga?: true
+  stok?: true
+  image?: true
   description?: true
   created_at?: true
   updated_at?: true
@@ -107,6 +121,8 @@ export type ProdukCountAggregateInputType = {
   name?: true
   id_kategori?: true
   harga?: true
+  stok?: true
+  image?: true
   description?: true
   created_at?: true
   updated_at?: true
@@ -204,6 +220,8 @@ export type ProdukGroupByOutputType = {
   name: string
   id_kategori: number
   harga: number
+  stok: number
+  image: string
   description: string
   created_at: Date
   updated_at: Date
@@ -237,9 +255,13 @@ export type ProdukWhereInput = {
   name?: Prisma.StringFilter<"Produk"> | string
   id_kategori?: Prisma.IntFilter<"Produk"> | number
   harga?: Prisma.IntFilter<"Produk"> | number
+  stok?: Prisma.IntFilter<"Produk"> | number
+  image?: Prisma.StringFilter<"Produk"> | string
   description?: Prisma.StringFilter<"Produk"> | string
   created_at?: Prisma.DateTimeFilter<"Produk"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Produk"> | Date | string
+  transaksi?: Prisma.TransaksiListRelationFilter
+  kategori?: Prisma.XOR<Prisma.KategoriScalarRelationFilter, Prisma.KategoriWhereInput>
 }
 
 export type ProdukOrderByWithRelationInput = {
@@ -247,9 +269,13 @@ export type ProdukOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   id_kategori?: Prisma.SortOrder
   harga?: Prisma.SortOrder
+  stok?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
+  transaksi?: Prisma.TransaksiOrderByRelationAggregateInput
+  kategori?: Prisma.KategoriOrderByWithRelationInput
   _relevance?: Prisma.ProdukOrderByRelevanceInput
 }
 
@@ -261,9 +287,13 @@ export type ProdukWhereUniqueInput = Prisma.AtLeast<{
   name?: Prisma.StringFilter<"Produk"> | string
   id_kategori?: Prisma.IntFilter<"Produk"> | number
   harga?: Prisma.IntFilter<"Produk"> | number
+  stok?: Prisma.IntFilter<"Produk"> | number
+  image?: Prisma.StringFilter<"Produk"> | string
   description?: Prisma.StringFilter<"Produk"> | string
   created_at?: Prisma.DateTimeFilter<"Produk"> | Date | string
   updated_at?: Prisma.DateTimeFilter<"Produk"> | Date | string
+  transaksi?: Prisma.TransaksiListRelationFilter
+  kategori?: Prisma.XOR<Prisma.KategoriScalarRelationFilter, Prisma.KategoriWhereInput>
 }, "id">
 
 export type ProdukOrderByWithAggregationInput = {
@@ -271,6 +301,8 @@ export type ProdukOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   id_kategori?: Prisma.SortOrder
   harga?: Prisma.SortOrder
+  stok?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -289,6 +321,8 @@ export type ProdukScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Produk"> | string
   id_kategori?: Prisma.IntWithAggregatesFilter<"Produk"> | number
   harga?: Prisma.IntWithAggregatesFilter<"Produk"> | number
+  stok?: Prisma.IntWithAggregatesFilter<"Produk"> | number
+  image?: Prisma.StringWithAggregatesFilter<"Produk"> | string
   description?: Prisma.StringWithAggregatesFilter<"Produk"> | string
   created_at?: Prisma.DateTimeWithAggregatesFilter<"Produk"> | Date | string
   updated_at?: Prisma.DateTimeWithAggregatesFilter<"Produk"> | Date | string
@@ -296,30 +330,39 @@ export type ProdukScalarWhereWithAggregatesInput = {
 
 export type ProdukCreateInput = {
   name: string
-  id_kategori: number
-  harga: number
+  harga?: number
+  stok: number
+  image: string
   description: string
   created_at?: Date | string
   updated_at?: Date | string
+  transaksi?: Prisma.TransaksiCreateNestedManyWithoutProdukInput
+  kategori: Prisma.KategoriCreateNestedOneWithoutProdukInput
 }
 
 export type ProdukUncheckedCreateInput = {
   id?: number
   name: string
   id_kategori: number
-  harga: number
+  harga?: number
+  stok: number
+  image: string
   description: string
   created_at?: Date | string
   updated_at?: Date | string
+  transaksi?: Prisma.TransaksiUncheckedCreateNestedManyWithoutProdukInput
 }
 
 export type ProdukUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  id_kategori?: Prisma.IntFieldUpdateOperationsInput | number
   harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transaksi?: Prisma.TransaksiUpdateManyWithoutProdukNestedInput
+  kategori?: Prisma.KategoriUpdateOneRequiredWithoutProdukNestedInput
 }
 
 export type ProdukUncheckedUpdateInput = {
@@ -327,16 +370,21 @@ export type ProdukUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   id_kategori?: Prisma.IntFieldUpdateOperationsInput | number
   harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transaksi?: Prisma.TransaksiUncheckedUpdateManyWithoutProdukNestedInput
 }
 
 export type ProdukCreateManyInput = {
   id?: number
   name: string
   id_kategori: number
-  harga: number
+  harga?: number
+  stok: number
+  image: string
   description: string
   created_at?: Date | string
   updated_at?: Date | string
@@ -344,8 +392,9 @@ export type ProdukCreateManyInput = {
 
 export type ProdukUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
-  id_kategori?: Prisma.IntFieldUpdateOperationsInput | number
   harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -356,9 +405,21 @@ export type ProdukUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   id_kategori?: Prisma.IntFieldUpdateOperationsInput | number
   harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProdukListRelationFilter = {
+  every?: Prisma.ProdukWhereInput
+  some?: Prisma.ProdukWhereInput
+  none?: Prisma.ProdukWhereInput
+}
+
+export type ProdukOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type ProdukOrderByRelevanceInput = {
@@ -372,6 +433,8 @@ export type ProdukCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   id_kategori?: Prisma.SortOrder
   harga?: Prisma.SortOrder
+  stok?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -381,6 +444,7 @@ export type ProdukAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_kategori?: Prisma.SortOrder
   harga?: Prisma.SortOrder
+  stok?: Prisma.SortOrder
 }
 
 export type ProdukMaxOrderByAggregateInput = {
@@ -388,6 +452,8 @@ export type ProdukMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   id_kategori?: Prisma.SortOrder
   harga?: Prisma.SortOrder
+  stok?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -398,6 +464,8 @@ export type ProdukMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   id_kategori?: Prisma.SortOrder
   harga?: Prisma.SortOrder
+  stok?: Prisma.SortOrder
+  image?: Prisma.SortOrder
   description?: Prisma.SortOrder
   created_at?: Prisma.SortOrder
   updated_at?: Prisma.SortOrder
@@ -407,8 +475,270 @@ export type ProdukSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   id_kategori?: Prisma.SortOrder
   harga?: Prisma.SortOrder
+  stok?: Prisma.SortOrder
 }
 
+export type ProdukScalarRelationFilter = {
+  is?: Prisma.ProdukWhereInput
+  isNot?: Prisma.ProdukWhereInput
+}
+
+export type ProdukCreateNestedManyWithoutKategoriInput = {
+  create?: Prisma.XOR<Prisma.ProdukCreateWithoutKategoriInput, Prisma.ProdukUncheckedCreateWithoutKategoriInput> | Prisma.ProdukCreateWithoutKategoriInput[] | Prisma.ProdukUncheckedCreateWithoutKategoriInput[]
+  connectOrCreate?: Prisma.ProdukCreateOrConnectWithoutKategoriInput | Prisma.ProdukCreateOrConnectWithoutKategoriInput[]
+  createMany?: Prisma.ProdukCreateManyKategoriInputEnvelope
+  connect?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+}
+
+export type ProdukUncheckedCreateNestedManyWithoutKategoriInput = {
+  create?: Prisma.XOR<Prisma.ProdukCreateWithoutKategoriInput, Prisma.ProdukUncheckedCreateWithoutKategoriInput> | Prisma.ProdukCreateWithoutKategoriInput[] | Prisma.ProdukUncheckedCreateWithoutKategoriInput[]
+  connectOrCreate?: Prisma.ProdukCreateOrConnectWithoutKategoriInput | Prisma.ProdukCreateOrConnectWithoutKategoriInput[]
+  createMany?: Prisma.ProdukCreateManyKategoriInputEnvelope
+  connect?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+}
+
+export type ProdukUpdateManyWithoutKategoriNestedInput = {
+  create?: Prisma.XOR<Prisma.ProdukCreateWithoutKategoriInput, Prisma.ProdukUncheckedCreateWithoutKategoriInput> | Prisma.ProdukCreateWithoutKategoriInput[] | Prisma.ProdukUncheckedCreateWithoutKategoriInput[]
+  connectOrCreate?: Prisma.ProdukCreateOrConnectWithoutKategoriInput | Prisma.ProdukCreateOrConnectWithoutKategoriInput[]
+  upsert?: Prisma.ProdukUpsertWithWhereUniqueWithoutKategoriInput | Prisma.ProdukUpsertWithWhereUniqueWithoutKategoriInput[]
+  createMany?: Prisma.ProdukCreateManyKategoriInputEnvelope
+  set?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  disconnect?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  delete?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  connect?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  update?: Prisma.ProdukUpdateWithWhereUniqueWithoutKategoriInput | Prisma.ProdukUpdateWithWhereUniqueWithoutKategoriInput[]
+  updateMany?: Prisma.ProdukUpdateManyWithWhereWithoutKategoriInput | Prisma.ProdukUpdateManyWithWhereWithoutKategoriInput[]
+  deleteMany?: Prisma.ProdukScalarWhereInput | Prisma.ProdukScalarWhereInput[]
+}
+
+export type ProdukUncheckedUpdateManyWithoutKategoriNestedInput = {
+  create?: Prisma.XOR<Prisma.ProdukCreateWithoutKategoriInput, Prisma.ProdukUncheckedCreateWithoutKategoriInput> | Prisma.ProdukCreateWithoutKategoriInput[] | Prisma.ProdukUncheckedCreateWithoutKategoriInput[]
+  connectOrCreate?: Prisma.ProdukCreateOrConnectWithoutKategoriInput | Prisma.ProdukCreateOrConnectWithoutKategoriInput[]
+  upsert?: Prisma.ProdukUpsertWithWhereUniqueWithoutKategoriInput | Prisma.ProdukUpsertWithWhereUniqueWithoutKategoriInput[]
+  createMany?: Prisma.ProdukCreateManyKategoriInputEnvelope
+  set?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  disconnect?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  delete?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  connect?: Prisma.ProdukWhereUniqueInput | Prisma.ProdukWhereUniqueInput[]
+  update?: Prisma.ProdukUpdateWithWhereUniqueWithoutKategoriInput | Prisma.ProdukUpdateWithWhereUniqueWithoutKategoriInput[]
+  updateMany?: Prisma.ProdukUpdateManyWithWhereWithoutKategoriInput | Prisma.ProdukUpdateManyWithWhereWithoutKategoriInput[]
+  deleteMany?: Prisma.ProdukScalarWhereInput | Prisma.ProdukScalarWhereInput[]
+}
+
+export type ProdukCreateNestedOneWithoutTransaksiInput = {
+  create?: Prisma.XOR<Prisma.ProdukCreateWithoutTransaksiInput, Prisma.ProdukUncheckedCreateWithoutTransaksiInput>
+  connectOrCreate?: Prisma.ProdukCreateOrConnectWithoutTransaksiInput
+  connect?: Prisma.ProdukWhereUniqueInput
+}
+
+export type ProdukUpdateOneRequiredWithoutTransaksiNestedInput = {
+  create?: Prisma.XOR<Prisma.ProdukCreateWithoutTransaksiInput, Prisma.ProdukUncheckedCreateWithoutTransaksiInput>
+  connectOrCreate?: Prisma.ProdukCreateOrConnectWithoutTransaksiInput
+  upsert?: Prisma.ProdukUpsertWithoutTransaksiInput
+  connect?: Prisma.ProdukWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProdukUpdateToOneWithWhereWithoutTransaksiInput, Prisma.ProdukUpdateWithoutTransaksiInput>, Prisma.ProdukUncheckedUpdateWithoutTransaksiInput>
+}
+
+export type ProdukCreateWithoutKategoriInput = {
+  name: string
+  harga?: number
+  stok: number
+  image: string
+  description: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  transaksi?: Prisma.TransaksiCreateNestedManyWithoutProdukInput
+}
+
+export type ProdukUncheckedCreateWithoutKategoriInput = {
+  id?: number
+  name: string
+  harga?: number
+  stok: number
+  image: string
+  description: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  transaksi?: Prisma.TransaksiUncheckedCreateNestedManyWithoutProdukInput
+}
+
+export type ProdukCreateOrConnectWithoutKategoriInput = {
+  where: Prisma.ProdukWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProdukCreateWithoutKategoriInput, Prisma.ProdukUncheckedCreateWithoutKategoriInput>
+}
+
+export type ProdukCreateManyKategoriInputEnvelope = {
+  data: Prisma.ProdukCreateManyKategoriInput | Prisma.ProdukCreateManyKategoriInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProdukUpsertWithWhereUniqueWithoutKategoriInput = {
+  where: Prisma.ProdukWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProdukUpdateWithoutKategoriInput, Prisma.ProdukUncheckedUpdateWithoutKategoriInput>
+  create: Prisma.XOR<Prisma.ProdukCreateWithoutKategoriInput, Prisma.ProdukUncheckedCreateWithoutKategoriInput>
+}
+
+export type ProdukUpdateWithWhereUniqueWithoutKategoriInput = {
+  where: Prisma.ProdukWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProdukUpdateWithoutKategoriInput, Prisma.ProdukUncheckedUpdateWithoutKategoriInput>
+}
+
+export type ProdukUpdateManyWithWhereWithoutKategoriInput = {
+  where: Prisma.ProdukScalarWhereInput
+  data: Prisma.XOR<Prisma.ProdukUpdateManyMutationInput, Prisma.ProdukUncheckedUpdateManyWithoutKategoriInput>
+}
+
+export type ProdukScalarWhereInput = {
+  AND?: Prisma.ProdukScalarWhereInput | Prisma.ProdukScalarWhereInput[]
+  OR?: Prisma.ProdukScalarWhereInput[]
+  NOT?: Prisma.ProdukScalarWhereInput | Prisma.ProdukScalarWhereInput[]
+  id?: Prisma.IntFilter<"Produk"> | number
+  name?: Prisma.StringFilter<"Produk"> | string
+  id_kategori?: Prisma.IntFilter<"Produk"> | number
+  harga?: Prisma.IntFilter<"Produk"> | number
+  stok?: Prisma.IntFilter<"Produk"> | number
+  image?: Prisma.StringFilter<"Produk"> | string
+  description?: Prisma.StringFilter<"Produk"> | string
+  created_at?: Prisma.DateTimeFilter<"Produk"> | Date | string
+  updated_at?: Prisma.DateTimeFilter<"Produk"> | Date | string
+}
+
+export type ProdukCreateWithoutTransaksiInput = {
+  name: string
+  harga?: number
+  stok: number
+  image: string
+  description: string
+  created_at?: Date | string
+  updated_at?: Date | string
+  kategori: Prisma.KategoriCreateNestedOneWithoutProdukInput
+}
+
+export type ProdukUncheckedCreateWithoutTransaksiInput = {
+  id?: number
+  name: string
+  id_kategori: number
+  harga?: number
+  stok: number
+  image: string
+  description: string
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type ProdukCreateOrConnectWithoutTransaksiInput = {
+  where: Prisma.ProdukWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProdukCreateWithoutTransaksiInput, Prisma.ProdukUncheckedCreateWithoutTransaksiInput>
+}
+
+export type ProdukUpsertWithoutTransaksiInput = {
+  update: Prisma.XOR<Prisma.ProdukUpdateWithoutTransaksiInput, Prisma.ProdukUncheckedUpdateWithoutTransaksiInput>
+  create: Prisma.XOR<Prisma.ProdukCreateWithoutTransaksiInput, Prisma.ProdukUncheckedCreateWithoutTransaksiInput>
+  where?: Prisma.ProdukWhereInput
+}
+
+export type ProdukUpdateToOneWithWhereWithoutTransaksiInput = {
+  where?: Prisma.ProdukWhereInput
+  data: Prisma.XOR<Prisma.ProdukUpdateWithoutTransaksiInput, Prisma.ProdukUncheckedUpdateWithoutTransaksiInput>
+}
+
+export type ProdukUpdateWithoutTransaksiInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  kategori?: Prisma.KategoriUpdateOneRequiredWithoutProdukNestedInput
+}
+
+export type ProdukUncheckedUpdateWithoutTransaksiInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  id_kategori?: Prisma.IntFieldUpdateOperationsInput | number
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProdukCreateManyKategoriInput = {
+  id?: number
+  name: string
+  harga?: number
+  stok: number
+  image: string
+  description: string
+  created_at?: Date | string
+  updated_at?: Date | string
+}
+
+export type ProdukUpdateWithoutKategoriInput = {
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transaksi?: Prisma.TransaksiUpdateManyWithoutProdukNestedInput
+}
+
+export type ProdukUncheckedUpdateWithoutKategoriInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  transaksi?: Prisma.TransaksiUncheckedUpdateManyWithoutProdukNestedInput
+}
+
+export type ProdukUncheckedUpdateManyWithoutKategoriInput = {
+  id?: Prisma.IntFieldUpdateOperationsInput | number
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  harga?: Prisma.IntFieldUpdateOperationsInput | number
+  stok?: Prisma.IntFieldUpdateOperationsInput | number
+  image?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+
+/**
+ * Count Type ProdukCountOutputType
+ */
+
+export type ProdukCountOutputType = {
+  transaksi: number
+}
+
+export type ProdukCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  transaksi?: boolean | ProdukCountOutputTypeCountTransaksiArgs
+}
+
+/**
+ * ProdukCountOutputType without action
+ */
+export type ProdukCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProdukCountOutputType
+   */
+  select?: Prisma.ProdukCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProdukCountOutputType without action
+ */
+export type ProdukCountOutputTypeCountTransaksiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TransaksiWhereInput
+}
 
 
 export type ProdukSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -416,9 +746,14 @@ export type ProdukSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name?: boolean
   id_kategori?: boolean
   harga?: boolean
+  stok?: boolean
+  image?: boolean
   description?: boolean
   created_at?: boolean
   updated_at?: boolean
+  transaksi?: boolean | Prisma.Produk$transaksiArgs<ExtArgs>
+  kategori?: boolean | Prisma.KategoriDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.ProdukCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["produk"]>
 
 
@@ -428,21 +763,33 @@ export type ProdukSelectScalar = {
   name?: boolean
   id_kategori?: boolean
   harga?: boolean
+  stok?: boolean
+  image?: boolean
   description?: boolean
   created_at?: boolean
   updated_at?: boolean
 }
 
-export type ProdukOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "id_kategori" | "harga" | "description" | "created_at" | "updated_at", ExtArgs["result"]["produk"]>
+export type ProdukOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "id_kategori" | "harga" | "stok" | "image" | "description" | "created_at" | "updated_at", ExtArgs["result"]["produk"]>
+export type ProdukInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  transaksi?: boolean | Prisma.Produk$transaksiArgs<ExtArgs>
+  kategori?: boolean | Prisma.KategoriDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.ProdukCountOutputTypeDefaultArgs<ExtArgs>
+}
 
 export type $ProdukPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Produk"
-  objects: {}
+  objects: {
+    transaksi: Prisma.$TransaksiPayload<ExtArgs>[]
+    kategori: Prisma.$KategoriPayload<ExtArgs>
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: number
     name: string
     id_kategori: number
     harga: number
+    stok: number
+    image: string
     description: string
     created_at: Date
     updated_at: Date
@@ -786,6 +1133,8 @@ readonly fields: ProdukFieldRefs;
  */
 export interface Prisma__ProdukClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  transaksi<T extends Prisma.Produk$transaksiArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Produk$transaksiArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TransaksiPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  kategori<T extends Prisma.KategoriDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.KategoriDefaultArgs<ExtArgs>>): Prisma.Prisma__KategoriClient<runtime.Types.Result.GetResult<Prisma.$KategoriPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -819,6 +1168,8 @@ export interface ProdukFieldRefs {
   readonly name: Prisma.FieldRef<"Produk", 'String'>
   readonly id_kategori: Prisma.FieldRef<"Produk", 'Int'>
   readonly harga: Prisma.FieldRef<"Produk", 'Int'>
+  readonly stok: Prisma.FieldRef<"Produk", 'Int'>
+  readonly image: Prisma.FieldRef<"Produk", 'String'>
   readonly description: Prisma.FieldRef<"Produk", 'String'>
   readonly created_at: Prisma.FieldRef<"Produk", 'DateTime'>
   readonly updated_at: Prisma.FieldRef<"Produk", 'DateTime'>
@@ -839,6 +1190,10 @@ export type ProdukFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Intern
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
+  /**
    * Filter, which Produk to fetch.
    */
   where: Prisma.ProdukWhereUniqueInput
@@ -857,6 +1212,10 @@ export type ProdukFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
+  /**
    * Filter, which Produk to fetch.
    */
   where: Prisma.ProdukWhereUniqueInput
@@ -874,6 +1233,10 @@ export type ProdukFindFirstArgs<ExtArgs extends runtime.Types.Extensions.Interna
    * Omit specific fields from the Produk
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
   /**
    * Filter, which Produk to fetch.
    */
@@ -923,6 +1286,10 @@ export type ProdukFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
+  /**
    * Filter, which Produk to fetch.
    */
   where?: Prisma.ProdukWhereInput
@@ -970,6 +1337,10 @@ export type ProdukFindManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Omit specific fields from the Produk
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
   /**
    * Filter, which Produks to fetch.
    */
@@ -1019,6 +1390,10 @@ export type ProdukCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
+  /**
    * The data needed to create a Produk.
    */
   data: Prisma.XOR<Prisma.ProdukCreateInput, Prisma.ProdukUncheckedCreateInput>
@@ -1047,6 +1422,10 @@ export type ProdukUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the Produk
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
   /**
    * The data needed to update a Produk.
    */
@@ -1088,6 +1467,10 @@ export type ProdukUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
+  /**
    * The filter to search for the Produk to update in case it exists.
    */
   where: Prisma.ProdukWhereUniqueInput
@@ -1114,6 +1497,10 @@ export type ProdukDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
+  /**
    * Filter which Produk to delete.
    */
   where: Prisma.ProdukWhereUniqueInput
@@ -1134,6 +1521,30 @@ export type ProdukDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
+ * Produk.transaksi
+ */
+export type Produk$transaksiArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Transaksi
+   */
+  select?: Prisma.TransaksiSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Transaksi
+   */
+  omit?: Prisma.TransaksiOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TransaksiInclude<ExtArgs> | null
+  where?: Prisma.TransaksiWhereInput
+  orderBy?: Prisma.TransaksiOrderByWithRelationInput | Prisma.TransaksiOrderByWithRelationInput[]
+  cursor?: Prisma.TransaksiWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TransaksiScalarFieldEnum | Prisma.TransaksiScalarFieldEnum[]
+}
+
+/**
  * Produk without action
  */
 export type ProdukDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1145,4 +1556,8 @@ export type ProdukDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the Produk
    */
   omit?: Prisma.ProdukOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProdukInclude<ExtArgs> | null
 }

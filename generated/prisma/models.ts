@@ -11,4 +11,5 @@
 export type * from './models/User.ts'
 export type * from './models/Kategori.ts'
 export type * from './models/Produk.ts'
+export type * from './models/Transaksi.ts'
 export type * from './commonInputTypes.ts'

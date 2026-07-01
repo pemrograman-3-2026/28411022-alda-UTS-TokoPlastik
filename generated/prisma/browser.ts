@@ -32,3 +32,8 @@ export type Kategori = Prisma.KategoriModel
  * 
  */
 export type Produk = Prisma.ProdukModel
+/**
+ * Model Transaksi
+ * 
+ */
+export type Transaksi = Prisma.TransaksiModel

@@ -15,3 +15,20 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const MetodePembayaran = {
+  CASH: 'CASH',
+  QRIS: 'QRIS'
+} as const
+
+export type MetodePembayaran = (typeof MetodePembayaran)[keyof typeof MetodePembayaran]
+
+
+export const StatusTransaksi = {
+  BERHASIL: 'BERHASIL',
+  DIBATALKAN: 'DIBATALKAN',
+  MENUNGGU: 'MENUNGGU'
+} as const
+
+export type StatusTransaksi = (typeof StatusTransaksi)[keyof typeof StatusTransaksi]

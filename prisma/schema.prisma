@@ -26,6 +26,8 @@ model User {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
+  transaksi Transaksi[]
+
   @@map ("users")
 }
 
@@ -36,6 +38,8 @@ model Kategori {
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
+  Produk Produk[]
+  
   @@map("categorys")
 }
 
@@ -43,10 +47,47 @@ model Produk {
   id Int @id @default(autoincrement())
   name String 
   id_kategori Int
-  harga Int
-  description String
+  harga Int @default(0)
+  stok Int
+  image String
+  description String @db.Text
   created_at DateTime @default(now())
   updated_at DateTime @updatedAt
 
+  transaksi Transaksi[]
+
   @@map("products")
+
+  kategori    Kategori @relation(fields: [id_kategori], references: [id])
+}
+
+model Transaksi {
+  id Int @id @default(autoincrement())
+  tanggal DateTime @default(now())
+  id_kasir Int
+  id_produk Int
+  jumlah Int
+  harga Int @default(0)
+  total Int @default(0)
+  metode_pembayaran MetodePembayaran
+  status StatusTransaksi
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("transactions")
+
+  kasir User @relation(fields: [id_kasir], references: [id])
+  produk Produk @relation(fields: [id_produk], references: [id])
+
+}
+
+enum MetodePembayaran {
+  CASH
+  QRIS
+}
+
+enum StatusTransaksi {
+  BERHASIL
+  DIBATALKAN
+  MENUNGGU
 }

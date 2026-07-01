@@ -61,6 +61,21 @@ export const login = async (req, res) => {
         })
     }
 
+    const dataSession = JSON.stringify({
+        username,
+        email: isUsernameExist.email,
+        role: isUsernameExist.role
+    })
+
+    res.cookie('user', dataSession, {
+        http0nly: true,
+        secure: false,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 1000 * 60 * 60 * 24 * 7
+    })
+
+
     return res.json({
         message: 'Login Succesfully',
         data:{
@@ -69,4 +84,8 @@ export const login = async (req, res) => {
             email: isUsernameExist.email
         }
     })
+}
+export const getAllUser = async (req, res) => {
+    const data = await prisma.user.findMany({})
+    res.json(data)
 }

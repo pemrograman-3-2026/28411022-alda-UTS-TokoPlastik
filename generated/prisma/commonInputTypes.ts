@@ -116,6 +116,40 @@ export type DateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
 }
 
+export type EnumMetodePembayaranFilter<$PrismaModel = never> = {
+  equals?: $Enums.MetodePembayaran | Prisma.EnumMetodePembayaranFieldRefInput<$PrismaModel>
+  in?: $Enums.MetodePembayaran[]
+  notIn?: $Enums.MetodePembayaran[]
+  not?: Prisma.NestedEnumMetodePembayaranFilter<$PrismaModel> | $Enums.MetodePembayaran
+}
+
+export type EnumStatusTransaksiFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusTransaksi | Prisma.EnumStatusTransaksiFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusTransaksi[]
+  notIn?: $Enums.StatusTransaksi[]
+  not?: Prisma.NestedEnumStatusTransaksiFilter<$PrismaModel> | $Enums.StatusTransaksi
+}
+
+export type EnumMetodePembayaranWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MetodePembayaran | Prisma.EnumMetodePembayaranFieldRefInput<$PrismaModel>
+  in?: $Enums.MetodePembayaran[]
+  notIn?: $Enums.MetodePembayaran[]
+  not?: Prisma.NestedEnumMetodePembayaranWithAggregatesFilter<$PrismaModel> | $Enums.MetodePembayaran
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMetodePembayaranFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMetodePembayaranFilter<$PrismaModel>
+}
+
+export type EnumStatusTransaksiWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusTransaksi | Prisma.EnumStatusTransaksiFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusTransaksi[]
+  notIn?: $Enums.StatusTransaksi[]
+  not?: Prisma.NestedEnumStatusTransaksiWithAggregatesFilter<$PrismaModel> | $Enums.StatusTransaksi
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusTransaksiFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusTransaksiFilter<$PrismaModel>
+}
+
 export type NestedIntFilter<$PrismaModel = never> = {
   equals?: number | Prisma.IntFieldRefInput<$PrismaModel>
   in?: number[]
@@ -227,6 +261,40 @@ export type NestedDateTimeWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedDateTimeFilter<$PrismaModel>
   _max?: Prisma.NestedDateTimeFilter<$PrismaModel>
+}
+
+export type NestedEnumMetodePembayaranFilter<$PrismaModel = never> = {
+  equals?: $Enums.MetodePembayaran | Prisma.EnumMetodePembayaranFieldRefInput<$PrismaModel>
+  in?: $Enums.MetodePembayaran[]
+  notIn?: $Enums.MetodePembayaran[]
+  not?: Prisma.NestedEnumMetodePembayaranFilter<$PrismaModel> | $Enums.MetodePembayaran
+}
+
+export type NestedEnumStatusTransaksiFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusTransaksi | Prisma.EnumStatusTransaksiFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusTransaksi[]
+  notIn?: $Enums.StatusTransaksi[]
+  not?: Prisma.NestedEnumStatusTransaksiFilter<$PrismaModel> | $Enums.StatusTransaksi
+}
+
+export type NestedEnumMetodePembayaranWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MetodePembayaran | Prisma.EnumMetodePembayaranFieldRefInput<$PrismaModel>
+  in?: $Enums.MetodePembayaran[]
+  notIn?: $Enums.MetodePembayaran[]
+  not?: Prisma.NestedEnumMetodePembayaranWithAggregatesFilter<$PrismaModel> | $Enums.MetodePembayaran
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMetodePembayaranFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMetodePembayaranFilter<$PrismaModel>
+}
+
+export type NestedEnumStatusTransaksiWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StatusTransaksi | Prisma.EnumStatusTransaksiFieldRefInput<$PrismaModel>
+  in?: $Enums.StatusTransaksi[]
+  notIn?: $Enums.StatusTransaksi[]
+  not?: Prisma.NestedEnumStatusTransaksiWithAggregatesFilter<$PrismaModel> | $Enums.StatusTransaksi
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStatusTransaksiFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStatusTransaksiFilter<$PrismaModel>
 }
 
 
