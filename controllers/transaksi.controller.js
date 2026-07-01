@@ -19,17 +19,17 @@ export const createTransaksi = async (req, res) => {
             metode_pembayaran: body.metode_pembayaran,
             status: body.status
         }
-    })
+    } ) 
 
-    if(status === "BERHASIL"){
+   if(body.status === "BERHASIL"){
 
     await prisma.produk.update({
         where:{
-            id:id_produk
+            id:Number(body.id_produk)
         },
         data:{
             stok:{
-                decrement: jumlah
+                decrement: Number(body.jumlah)
             }
         }
     })
